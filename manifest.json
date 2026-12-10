@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "SabzSignal Pro",
+  "short_name": "SabzSignal",
+  "version": "3.0.0",
+  "version_name": "3.0.0 Safe Auto Trader",
+  "description": "Advanced signal engine and controlled auto trading assistant for TradingView and Pocket Option.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.tradingview.com/*",
+    "https://tradingview.com/*",
+    "https://*.pocketoption.com/*",
+    "https://pocketoption.com/*",
+    "https://*.po.market/*",
+    "https://po.market/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "SabzSignal Pro",
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.tradingview.com/*",
+        "https://tradingview.com/*",
+        "https://*.pocketoption.com/*",
+        "https://pocketoption.com/*",
+        "https://*.po.market/*",
+        "https://po.market/*"
+      ],
+      "js": [
+        "src/content/bootstrap.js"
+      ],
+      "css": [
+        "src/content/overlay.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/content/page-bridge.js",
+        "src/content/ws-hook.js",
+        "src/content/platform.js",
+        "src/content/tradingview-adapter.js",
+        "src/content/pocketoption-adapter.js",
+        "src/content/order-state-machine.js",
+        "src/content/overlay.js",
+        "src/shared/*.js"
+      ],
+      "matches": [
+        "https://*.tradingview.com/*",
+        "https://tradingview.com/*",
+        "https://*.pocketoption.com/*",
+        "https://pocketoption.com/*",
+        "https://*.po.market/*",
+        "https://po.market/*"
+      ]
+    }
+  ]
+}

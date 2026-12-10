@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SabzSignal Pro</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>SabzSignal Pro</h1>
+        <p id="subtitle">نسخه 3.0.0</p>
+      </div>
+      <span id="statusDot" class="status-dot neutral"></span>
+    </header>
+
+    <section class="card warning-card" id="realWarning" hidden>
+      <strong>هشدار حساب واقعی</strong>
+      <p>Real فعال است. افزونه می‌تواند با پول واقعی معامله بزند. مبلغ، حد ضرر و وضعیت حساب را قبل از روشن کردن Auto بررسی کن.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">وضعیت</div>
+
+      <div class="grid two">
+        <div class="metric">
+          <span>پلتفرم</span>
+          <strong id="platform">-</strong>
+        </div>
+        <div class="metric">
+          <span>اتصال</span>
+          <strong id="connection">-</strong>
+        </div>
+        <div class="metric">
+          <span>حساب</span>
+          <strong id="account">-</strong>
+        </div>
+        <div class="metric">
+          <span>موجودی</span>
+          <strong id="balance">-</strong>
+        </div>
+        <div class="metric">
+          <span>نماد</span>
+          <strong id="symbol">-</strong>
+        </div>
+        <div class="metric">
+          <span>Payout</span>
+          <strong id="payout">-</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="pauseBtn" class="btn">توقف</button>
+        <button id="emergencyBtn" class="btn danger">توقف اضطراری</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">معامله خودکار</div>
+
+      <label class="switch-row">
+        <span>Auto Trade</span>
+        <input id="autoTradeEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Demo Trading</span>
+        <input id="demoTradingEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Real Trading</span>
+        <input id="realTradingEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Paper Trading</span>
+        <input id="paperTradingEnabled" type="checkbox">
+      </label>
+
+      <div class="real-unlock-box">
+        <div>
+          <strong>قفل Real</strong>
+          <p id="realLockText">-</p>
+        </div>
+        <button id="unlockRealBtn" class="btn danger-soft">فعال‌سازی Real</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">ریسک و مبلغ</div>
+
+      <div class="form-grid">
+        <label>
+          مبلغ پایه
+          <input id="baseAmount" type="number" step="0.01" min="0.01">
+        </label>
+
+        <label>
+          حداقل مبلغ
+          <input id="minAmount" type="number" step="0.01" min="0.01">
+        </label>
+
+        <label>
+          حداکثر مبلغ
+          <input id="maxAmount" type="number" step="0.01" min="0.01">
+        </label>
+
+        <label>
+          ریسک هر معامله %
+          <input id="riskPerTradePercent" type="number" step="0.1" min="0" max="100">
+        </label>
+
+        <label>
+          حد ضرر روزانه %
+          <input id="maxDailyLossPercent" type="number" step="0.1" min="0" max="100">
+        </label>
+
+        <label>
+          حداکثر باخت متوالی
+          <input id="maxConsecutiveLosses" type="number" step="1" min="0">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">سیگنال</div>
+
+      <div class="form-grid">
+        <label>
+          حداقل Confidence
+          <input id="confidenceThreshold" type="number" step="1" min="0" max="100">
+        </label>
+
+        <label>
+          حداقل Score
+          <input id="minSignalScore" type="number" step="1" min="0" max="100">
+        </label>
+
+        <label>
+          حداقل Payout %
+          <input id="minPayoutPercent" type="number" step="1" min="0" max="100">
+        </label>
+
+        <label>
+          تایم‌فریم ثانیه
+          <input id="timeframeSeconds" type="number" step="1" min="1">
+        </label>
+
+        <label>
+          Expiry ثانیه
+          <input id="expirySeconds" type="number" step="1" min="1">
+        </label>
+
+        <label>
+          فاصله سیگنال ms
+          <input id="signalIntervalMs" type="number" step="100" min="100">
+        </label>
+      </div>
+
+      <label class="switch-row">
+        <span>Auto Expiry</span>
+        <input id="autoExpiryEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Trade فقط روی کندل جدید</span>
+        <input id="tradeOnNewCandleOnly" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>رد داده ناقص یا Gap</span>
+        <input id="rejectDataGaps" type="checkbox">
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="section-title">مارتینگل</div>
+
+      <label class="switch-row">
+        <span>Martingale</span>
+        <input id="martingaleEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>زنجیره باید قابل تأمین باشد</span>
+        <input id="martingaleRequireFinanceableChain" type="checkbox">
+      </label>
+
+      <div class="form-grid">
+        <label>
+          ضریب
+          <input id="martingaleMultiplier" type="number" step="0.01" min="1">
+        </label>
+
+        <label>
+          حداکثر Step
+          <input id="martingaleMaxSteps" type="number" step="1" min="0">
+        </label>
+      </div>
+
+      <div class="martingale-state" id="martingaleState">-</div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">نمایش و عیب‌یابی</div>
+
+      <label class="switch-row">
+        <span>Overlay</span>
+        <input id="overlayEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Sound</span>
+        <input id="soundEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Diagnostics</span>
+        <input id="diagnosticsEnabled" type="checkbox">
+      </label>
+
+      <label class="switch-row">
+        <span>Debug Mode</span>
+        <input id="debugMode" type="checkbox">
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="section-title">آمار سشن</div>
+
+      <div class="grid three">
+        <div class="metric small">
+          <span>Trades</span>
+          <strong id="trades">0</strong>
+        </div>
+        <div class="metric small">
+          <span>Wins</span>
+          <strong id="wins">0</strong>
+        </div>
+        <div class="metric small">
+          <span>Losses</span>
+          <strong id="losses">0</strong>
+        </div>
+        <div class="metric small">
+          <span>Draws</span>
+          <strong id="draws">0</strong>
+        </div>
+        <div class="metric small">
+          <span>PnL</span>
+          <strong id="pnl">0</strong>
+        </div>
+        <div class="metric small">
+          <span>L-Streak</span>
+          <strong id="lossStreak">0</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="resetSessionBtn" class="btn">ریست سشن</button>
+        <button id="resetMartingaleBtn" class="btn">ریست مارتینگل</button>
+        <button id="resetAllBtn" class="btn danger-soft">ریست کامل</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">آخرین خطاها</div>
+      <div id="diagnostics" class="diagnostics"></div>
+    </section>
+
+    <footer class="footer">
+      <button id="saveBtn" class="btn primary">ذخیره تنظیمات</button>
+      <button id="refreshBtn" class="btn">رفرش</button>
+    </footer>
+  </main>
+
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>
